@@ -2,8 +2,6 @@ public class TesteClassHora {
 
     public static void main(String[] args) {
 
-        // ===============================
-        // TESTE DO CONSTRUTOR VAZIO
         System.out.println("=== TESTE CONSTRUTOR VAZIO ===");
 
         Hora h1 = new Hora();
@@ -12,8 +10,7 @@ public class TesteClassHora {
         System.out.println("Hora no formato 12h: " + h1.getHora2());
         System.out.println("Total de segundos: " + h1.getSegundos());
 
-        // ===============================
-        // TESTE DO CONSTRUTOR COM PARÂMETROS
+        
         System.out.println("\n=== TESTE CONSTRUTOR COM PARÂMETROS ===");
 
         Hora h2 = new Hora(14, 30, 45);
@@ -22,16 +19,14 @@ public class TesteClassHora {
         System.out.println("Hora no formato 12h: " + h2.getHora2());
         System.out.println("Total de segundos: " + h2.getSegundos());
 
-        // ===============================
-        // TESTE DOS GETTERS
+
         System.out.println("\n=== TESTE DOS GETTERS ===");
 
         System.out.println("Hora: " + h2.getHor());
         System.out.println("Minuto: " + h2.getMin());
         System.out.println("Segundo: " + h2.getSeg());
 
-        // ===============================
-        // TESTE DOS SETTERS COM PARÂMETROS
+
         System.out.println("\n=== TESTE DOS SETTERS COM PARÂMETROS ===");
 
         h2.setHor(22);
@@ -42,8 +37,7 @@ public class TesteClassHora {
         System.out.println("Formato AM/PM: " + h2.getHora2());
         System.out.println("Total de segundos: " + h2.getSegundos());
 
-        // ===============================
-        // TESTE DOS SETTERS SEM PARÂMETROS
+
         System.out.println("\n=== TESTE DOS SETTERS SEM PARÂMETROS ===");
 
         System.out.println("Digite novos valores para h2:");
@@ -56,8 +50,7 @@ public class TesteClassHora {
         System.out.println("Formato AM/PM: " + h2.getHora2());
         System.out.println("Total de segundos: " + h2.getSegundos());
 
-        // ===============================
-        // TESTE DE VALORES INVÁLIDOS
+
         System.out.println("\n=== TESTE DE VALORES INVÁLIDOS ===");
 
         try {

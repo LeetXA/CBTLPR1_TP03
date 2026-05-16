@@ -182,17 +182,16 @@ public class Hora {
     // hh:mm:ss (AM/PM)
     public String getHora2() {
 
-        int h = hora;
         String periodo = "AM";
 
-        if (h >= 12) {
+        if (hora >= 12) {
             periodo = "PM";
         }
 
-        if (h == 0) {
-            h = 12;
-        } else if (h > 12) {
-            h -= 12;
+        if (hora == 0) {
+            hora = 12;
+        } else if (hora > 12) {
+            hora -= 12;
         }
 
         return String.format("%02d:%02d:%02d (%s)", h, min, seg, periodo);
