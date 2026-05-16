@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.util.InputMismatchException;
 
 public class Hora {
 
@@ -11,15 +12,51 @@ public class Hora {
     // Construtor vazio
     public Hora() {
 
-    System.out.print("Digite a hora (0-23): ");
-    setHor(entrada.nextInt());
+        do {
+            try {
+                System.out.print("Digite a hora (0-23): ");
+                hora = entrada.nextInt();
 
-    System.out.print("Digite os minutos (0-59): ");
-    setMin(entrada.nextInt());
+                if (hora < 0 || hora > 23) {
+                    System.out.println("Hora inválida!");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Digite apenas números!");
+                entrada.nextLine();
+                hora = -1;
+            }
+        } while (hora < 0 || hora > 23);
 
-    System.out.print("Digite os segundos (0-59): ");
-    setSeg(entrada.nextInt());
-}
+        do {
+            try{
+                System.out.print("Digite os minutos (0-59): ");
+                min = entrada.nextInt();
+
+                if (min < 0 || min > 59) {
+                    System.out.println("Minuto inválido!");
+                }
+            }catch (InputMismatchException e) {
+                System.out.println("Digite apenas números!");
+                entrada.nextLine();
+                min = -1;
+            }
+        } while (min < 0 || min > 59);
+
+        do {
+            try{
+                System.out.print("Digite os segundos (0-59): ");
+                seg = entrada.nextInt();
+
+                if (seg < 0 || seg > 59) {
+                    System.out.println("Segundo inválido!");
+                }
+            }catch (InputMismatchException e) {
+                System.out.println("Digite apenas números!");
+                entrada.nextLine();
+                seg = -1;
+            }
+        }while(seg<0||seg>59);
+    }
 
     // Construtor com parametros
     public Hora(int h, int m, int s) {
@@ -40,68 +77,90 @@ public class Hora {
             seg = 0;
     }
 
-    // setHor(int h)
+    // SETTERS
     public void setHor(int h) {
 
-        while (h < 0 || h > 23) {
-            System.out.print("Hora invalida. Digite novamente: ");
-            h = entrada.nextInt();
+        if (h >= 0 && h <= 23) {
+            hora = h;
+        } else {
+            throw new IllegalArgumentException("Hora inválida");
         }
-
-        hora = h;
     }
 
-    // setMin(int m)
     public void setMin(int m) {
 
-        while (m < 0 || m > 59) {
-            System.out.print("Minuto invalido. Digite novamente: ");
-            m = entrada.nextInt();
+        if (m >= 0 && m <= 59) {
+            min = m;
+        } else {
+            throw new IllegalArgumentException("Minuto inválido");
         }
-
-        min = m;
     }
 
-    // setSeg(int s)
     public void setSeg(int s) {
 
-        while (s < 0 || s > 59) {
-            System.out.print("Segundo invalido. Digite novamente: ");
-            s = entrada.nextInt();
+        if (s >= 0 && s <= 59) {
+            seg = s;
+        } else {
+            throw new IllegalArgumentException("Segundo inválido");
         }
-
-        seg = s;
     }
 
-    // setHor()
     public void setHor() {
 
-        do {
-            System.out.print("Digite a hora: ");
-            hora = entrada.nextInt();
-        } while (hora < 0 || hora > 23);
+        try {
+            do {
+                System.out.print("Digite a hora (0-23): ");
+                int hora = entrada.nextInt();
+
+                if (hora < 0 || hora > 23) {
+                    System.out.println("Hora inválida!");
+                }
+            } while (hora < 0 || hora > 23);
+        } catch (InputMismatchException e) {
+            System.out.println("Digite apenas números!");
+            entrada.nextLine();
+            hora = -1;
+        }
+
     }
 
-    // setMin()
     public void setMin() {
 
-        do {
-            System.out.print("Digite o minuto: ");
-            min = entrada.nextInt();
-        } while (min < 0 || min > 59);
+        try {
+            do {
+                System.out.print("Digite os minutos (0-59): ");
+                min = entrada.nextInt();
+
+                if (min < 0 || min > 59) {
+                    System.out.println("Minuto inválido!");
+                }
+            } while (min < 0 || min > 59);
+        } catch (InputMismatchException e) {
+            System.out.println("Digite apenas números!");
+            entrada.nextLine();
+            min = -1;
+        }
+
     }
 
-    // setSeg()
     public void setSeg() {
+        try {
+            do {
+                System.out.print("Digite os segundos (0-59): ");
+                seg = entrada.nextInt();
 
-        do {
-            System.out.print("Digite o segundo: ");
-            seg = entrada.nextInt();
-        } while (seg < 0 || seg > 59);
+                if (seg < 0 || seg > 59) {
+                    System.out.println("Segundo inválido!");
+                }
+            } while (seg < 0 || seg > 59);
+        } catch (InputMismatchException e) {
+            System.out.println("Digite apenas números!");
+            entrada.nextLine();
+            seg = -1;
+        }
     }
 
     // GETTERS
-
     public int getHor() {
         return hora;
     }
@@ -117,8 +176,7 @@ public class Hora {
     // hh:mm:ss
     public String getHora1() {
 
-        return String.format("%02d:%02d:%02d",
-                hora, min, seg);
+        return String.format("%02d:%02d:%02d", hora, min, seg);
     }
 
     // hh:mm:ss (AM/PM)
@@ -133,13 +191,11 @@ public class Hora {
 
         if (h == 0) {
             h = 12;
-        }
-        else if (h > 12) {
+        } else if (h > 12) {
             h -= 12;
         }
 
-        return String.format("%02d:%02d:%02d (%s)",
-                h, min, seg, periodo);
+        return String.format("%02d:%02d:%02d (%s)", h, min, seg, periodo);
     }
 
     // Total de segundos

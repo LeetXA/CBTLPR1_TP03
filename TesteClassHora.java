@@ -2,7 +2,7 @@ public class TesteClassHora {
 
     public static void main(String[] args) {
 
-        System.out.println("=== OBJETO 1 ===");
+        System.out.println("=== TESTE CONSTRUTOR VAZIO ===");
 
         Hora h1 = new Hora();
 
@@ -14,7 +14,7 @@ public class TesteClassHora {
 
         System.out.println();
 
-        System.out.println("=== OBJETO 2 ===");
+        System.out.println("=== TESTE CONSTRUTOR COM PARÂMETROS ===");
 
         Hora h2 = new Hora(14, 30, 45);
 
