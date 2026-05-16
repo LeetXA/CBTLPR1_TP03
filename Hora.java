@@ -110,7 +110,7 @@ public class Hora {
         try {
             do {
                 System.out.print("Digite a hora (0-23): ");
-                int hora = entrada.nextInt();
+                hora = entrada.nextInt();
 
                 if (hora < 0 || hora > 23) {
                     System.out.println("Hora inválida!");
