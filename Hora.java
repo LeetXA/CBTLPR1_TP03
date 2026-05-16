@@ -194,7 +194,7 @@ public class Hora {
             hora -= 12;
         }
 
-        return String.format("%02d:%02d:%02d (%s)", h, min, seg, periodo);
+        return String.format("%02d:%02d:%02d (%s)", hora, min, seg, periodo);
     }
 
     // Total de segundos
