@@ -1,6 +1,9 @@
 import java.util.Scanner;
 import java.util.InputMismatchException;
 
+//Letícia Amaral Xavier CB303920X - Fernanda Cristina Oliveira Pinheiro  CB3038751
+//1. Crie a classe Hora conforme especificado...
+
 public class Hora {
 
     private int hora;
