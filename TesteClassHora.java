@@ -1,5 +1,8 @@
 public class TesteClassHora {
 
+    //Letícia Amaral Xavier CB303920X - Fernanda Cristina Oliveira Pinheiro  CB3038751
+    //2. Agora, desenvolva um programa capaz de testar a classe e os métodos desenvolvidos no exercício anterior.
+
     public static void main(String[] args) {
 
         System.out.println("=== TESTE CONSTRUTOR VAZIO ===");
